@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TechCore — Tecnología que Transforma · Guayaquil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─────────────────────────────── RESET + ROOT ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0A0A0F;--bg2:#111118;--bg3:#1A1A2E;
+  --v:#7C3AED;--vl:#9D6FEF;--vd:#5B21B6;--lav:#C4B5FD;
+  --teal:#00F5D4;--teal-d:#00C9AD;
+  --txt:#E2E8F0;--mut:#8892A4;
+  --bdr:rgba(124,58,237,.18);--bdr2:rgba(255,255,255,.07);
+  --glass:rgba(124,58,237,.07);
+  --r:12px;--r2:20px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;
+     line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--vd);border-radius:3px}
+::selection{background:rgba(124,58,237,.4);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ─────────────────────────────── LOADER ── */
+#loader{position:fixed;inset:0;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  z-index:9999;transition:opacity .5s,visibility .5s}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none}
+.ld-ring{width:52px;height:52px;border-radius:50%;
+  border:2px solid var(--bg3);border-top-color:var(--v);border-right-color:var(--teal);
+  animation:spin 1s linear infinite;margin-bottom:18px}
+.ld-txt{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:-.5px}
+.ld-txt em{font-style:normal;color:var(--v)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ─────────────────────────────── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 clamp(16px,4vw,56px);height:64px;
+  transition:background .3s,box-shadow .3s}
+nav.scrolled{background:rgba(10,10,15,.92);backdrop-filter:blur(20px);
+  box-shadow:0 1px 0 var(--bdr2)}
+.logo{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;
+  display:flex;align-items:center;gap:8px;letter-spacing:-.5px}
+.logo-dot{width:30px;height:30px;border-radius:8px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--v),var(--teal));
+  display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.logo em{font-style:normal;color:var(--v)}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{color:var(--mut);font-size:.875rem;font-weight:500;position:relative;
+  transition:color .2s;padding-bottom:2px}
+.nav-links a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1.5px;
+  background:var(--v);transition:width .25s;border-radius:2px}
+.nav-links a:hover{color:var(--txt)}
+.nav-links a:hover::after{width:100%}
+.nav-r{display:flex;align-items:center;gap:10px}
+.nav-pill{background:rgba(0,245,212,.1);border:1px solid rgba(0,245,212,.2);
+  color:var(--teal);font-size:.7rem;font-weight:700;padding:4px 10px;
+  border-radius:100px;letter-spacing:.05em;white-space:nowrap}
+.btn-nav{background:var(--v);color:#fff;padding:9px 20px;border-radius:8px;
+  font-size:.85rem;font-weight:600;border:none;transition:background .2s,transform .15s;
+  white-space:nowrap}
+.btn-nav:hover{background:var(--vl);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--txt);border-radius:2px;transition:.3s}
+
+/* ─────────────────────────────── MOBILE MENU ── */
+.mob-menu{position:fixed;inset:0;background:var(--bg);z-index:199;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1)}
+.mob-menu.open{transform:translateX(0)}
+.mob-menu a{font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:var(--txt);transition:color .2s}
+.mob-menu a:hover{color:var(--v)}
+.mob-close{position:absolute;top:20px;right:20px;background:none;border:none;
+  color:var(--txt);font-size:1.8rem;line-height:1}
+
+/* ─────────────────────────────── HERO ── */
+#hero{min-height:100svh;display:flex;align-items:center;
+  padding:80px clamp(16px,4vw,56px) 56px;position:relative;overflow:hidden}
+.hero-orb{position:absolute;border-radius:50%;pointer-events:none}
+.hero-orb-1{width:min(600px,80vw);height:min(600px,80vw);top:-20%;left:-10%;
+  background:radial-gradient(circle,rgba(124,58,237,.13) 0%,transparent 65%);
+  animation:drift 14s ease-in-out infinite}
+.hero-orb-2{width:min(480px,70vw);height:min(480px,70vw);bottom:-20%;right:-8%;
+  background:radial-gradient(circle,rgba(0,245,212,.07) 0%,transparent 65%);
+  animation:drift 18s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-16px)}}
+.hero-grid-bg{position:absolute;inset:0;z-index:0;pointer-events:none;
+  background-image:linear-gradient(rgba(124,58,237,.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(124,58,237,.04) 1px,transparent 1px);
+  background-size:56px 56px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+
+.hero-inner{position:relative;z-index:1;width:100%;max-width:1240px;margin:0 auto;
+  display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+
+.hero-tag{display:inline-flex;align-items:center;gap:8px;
+  background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);
+  padding:6px 14px;border-radius:100px;margin-bottom:22px;
+  font-size:.72rem;font-weight:700;color:var(--lav);letter-spacing:.07em;text-transform:uppercase}
+.hero-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--v);
+  animation:pulseV 2s infinite;flex-shrink:0}
+@keyframes pulseV{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,.6)}50%{box-shadow:0 0 0 7px rgba(124,58,237,0)}}
+
+h1{font-family:'Syne',sans-serif;font-size:clamp(2.6rem,5vw,4.8rem);
+  font-weight:800;line-height:1.02;letter-spacing:-2.5px;margin-bottom:22px}
+h1 .grad,.grad{background:linear-gradient(135deg,var(--lav),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{color:var(--mut);font-size:clamp(.9rem,2vw,1.05rem);line-height:1.75;
+  max-width:420px;margin-bottom:32px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+
+.btn-primary{background:linear-gradient(135deg,var(--v),var(--vd));color:#fff;
+  padding:13px 26px;border-radius:10px;font-size:.92rem;font-weight:600;border:none;
+  display:inline-flex;align-items:center;gap:8px;
+  box-shadow:0 4px 20px rgba(124,58,237,.35);
+  transition:transform .15s,box-shadow .2s,opacity .2s}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.45)}
+.btn-ghost{background:transparent;color:var(--txt);padding:13px 26px;border-radius:10px;
+  font-size:.92rem;font-weight:500;border:1px solid var(--bdr2);
+  display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,background .2s}
+.btn-ghost:hover{border-color:rgba(124,58,237,.5);background:var(--glass)}
+
+.hero-trust{display:flex;align-items:center;gap:18px;margin-top:36px;
+  padding-top:32px;border-top:1px solid var(--bdr2);flex-wrap:wrap}
+.trust-avs{display:flex}
+.trust-avs span{width:30px;height:30px;border-radius:50%;border:2px solid var(--bg);
+  background:linear-gradient(135deg,var(--vd),var(--teal-d));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;font-weight:800;color:#fff;margin-left:-8px}
+.trust-avs span:first-child{margin-left:0}
+.trust-copy{font-size:.82rem;color:var(--mut);line-height:1.5}
+.trust-copy strong{color:var(--txt)}
+
+/* ── SCANNER WIDGET ── */
+.scanner-wrap{width:100%;max-width:380px;margin:0 auto}
+.scanner-card{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r2);
+  padding:22px;position:relative;overflow:hidden}
+.scanner-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--v),var(--teal),transparent)}
+.sc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.sc-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem}
+.sc-status{display:flex;align-items:center;gap:5px;font-size:.7rem;color:var(--teal);
+  font-weight:700;background:rgba(0,245,212,.08);border:1px solid rgba(0,245,212,.15);
+  padding:3px 10px;border-radius:100px}
+.sc-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--teal);
+  animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.scan-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.scan-line{position:absolute;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--teal),transparent);
+  box-shadow:0 0 12px var(--teal),0 0 20px rgba(0,245,212,.35);
+  top:0;animation:scanMove 3s ease-in-out infinite;z-index:2;pointer-events:none}
+@keyframes scanMove{0%{top:0;opacity:0}5%{opacity:1}90%{opacity:1}95%{top:100%;opacity:.2}100%{top:100%;opacity:0}}
+.scan-item{background:var(--bg3);border:1px solid var(--bdr2);border-radius:10px;
+  padding:13px;transition:border-color .3s}
+.scan-item.active{border-color:rgba(124,58,237,.5)}
+.s-emoji{font-size:1.5rem;margin-bottom:6px}
+.s-name{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:700;color:var(--txt);margin-bottom:3px}
+.s-price{font-size:.78rem;color:var(--teal);font-weight:600;margin-bottom:6px}
+.s-bar{height:3px;background:var(--bg);border-radius:2px;overflow:hidden}
+.s-bar-f{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--v),var(--teal));transition:width 1s}
+.sc-foot{margin-top:14px;padding-top:14px;border-top:1px solid var(--bdr2);
+  display:flex;justify-content:space-between;align-items:center}
+.sc-total{font-family:'Syne',sans-serif;font-size:1.35rem;font-weight:800}
+.sc-lbl{font-size:.7rem;color:var(--mut)}
+.sc-badge{background:rgba(124,58,237,.15);border:1px solid rgba(124,58,237,.25);
+  color:var(--lav);font-size:.68rem;font-weight:700;padding:4px 10px;border-radius:100px}
+
+/* ─────────────────────────────── MARQUEE ── */
+.marquee-strip{padding:16px 0;border-top:1px solid var(--bdr2);border-bottom:1px solid var(--bdr2);
+  overflow:hidden;position:relative}
+.marquee-strip::before,.marquee-strip::after{content:'';position:absolute;top:0;bottom:0;
+  width:100px;z-index:1;pointer-events:none}
+.marquee-strip::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.marquee-strip::after{right:0;background:linear-gradient(-90deg,var(--bg),transparent)}
+.marquee-track{display:flex;gap:44px;width:max-content;animation:marquee 24s linear infinite}
+.marquee-track:hover{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.m-item{display:flex;align-items:center;gap:9px;white-space:nowrap;
+  font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;color:var(--mut);
+  letter-spacing:.05em;text-transform:uppercase}
+.m-dot{width:4px;height:4px;border-radius:50%;background:var(--v);flex-shrink:0}
+
+/* ─────────────────────────────── SECTION COMMONS ── */
+section{padding:clamp(60px,7vw,96px) clamp(16px,4vw,56px)}
+.si{max-width:1240px;margin:0 auto}
+.eyebrow{font-size:.7rem;font-weight:700;color:var(--v);text-transform:uppercase;
+  letter-spacing:.12em;margin-bottom:12px}
+h2{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,3.6vw,2.8rem);
+  font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:12px}
+.lead{color:var(--mut);font-size:.98rem;line-height:1.75;max-width:480px}
+
+/* ─────────────────────────────── PRODUCTS ── */
+#productos{background:var(--bg)}
+.prod-header{display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:28px;flex-wrap:wrap;gap:16px}
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap}
+.fb{background:var(--bg2);border:1px solid var(--bdr2);color:var(--mut);
+  padding:7px 16px;border-radius:100px;font-size:.8rem;font-weight:500;border:none;
+  border:1px solid var(--bdr2);transition:all .2s}
+.fb:hover,.fb.on{background:rgba(124,58,237,.12);border-color:rgba(124,58,237,.4);color:var(--lav)}
+
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+
+/* PRODUCT CARD */
+.pcard{background:var(--bg2);border:1px solid var(--bdr2);border-radius:var(--r2);
+  overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s;cursor:pointer}
+.pcard:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4);
+  border-color:rgba(124,58,237,.35)}
+.pcard-img{width:100%;aspect-ratio:4/3;overflow:hidden;position:relative;background:var(--bg3)}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+.pcard:hover .pcard-img img{transform:scale(1.04)}
+.pcard-badges{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:5px;align-items:flex-end}
+.badge{font-size:.62rem;font-weight:800;padding:3px 8px;border-radius:4px;letter-spacing:.04em}
+.badge-new{background:var(--teal);color:#0A0A0F}
+.badge-sale{background:var(--v);color:#fff}
+.badge-hot{background:#FF4060;color:#fff}
+.pcard-body{padding:16px}
+.pcard-cat{font-size:.65rem;font-weight:700;color:var(--v);text-transform:uppercase;
+  letter-spacing:.07em;margin-bottom:4px}
+.pcard-name{font-family:'Syne',sans-serif;font-size:.92rem;font-weight:700;
+  margin-bottom:6px;line-height:1.3}
+.pcard-specs{font-size:.77rem;color:var(--mut);margin-bottom:13px;line-height:1.6}
+.pcard-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pcard-price{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800}
+.pcard-price .old{font-size:.72rem;color:var(--mut);text-decoration:line-through;
+  display:block;font-weight:400;font-family:'DM Sans',sans-serif}
+.btn-quote{background:var(--glass);border:1px solid rgba(124,58,237,.3);color:var(--lav);
+  padding:7px 13px;border-radius:7px;font-size:.75rem;font-weight:600;transition:all .2s;
+  white-space:nowrap;flex-shrink:0}
+.btn-quote:hover{background:rgba(124,58,237,.22);border-color:var(--v)}
+.pcard.hidden{display:none}
+
+/* ─────────────────────────────── PRODUCT MODAL ── */
+#modal-overlay{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.75);
+  display:flex;align-items:center;justify-content:center;padding:16px;
+  opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;backdrop-filter:blur(6px)}
+#modal-overlay.open{opacity:1;visibility:visible}
+.modal{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r2);
+  width:100%;max-width:860px;max-height:90svh;overflow-y:auto;position:relative;
+  transform:scale(.95) translateY(20px);transition:transform .3s}
+#modal-overlay.open .modal{transform:scale(1) translateY(0)}
+.modal::-webkit-scrollbar{width:4px}
+.modal::-webkit-scrollbar-thumb{background:var(--vd);border-radius:2px}
+.modal-close{position:sticky;top:0;z-index:10;display:flex;justify-content:flex-end;
+  padding:14px 16px 0;background:linear-gradient(var(--bg2),transparent)}
+.modal-close button{background:rgba(255,255,255,.08);border:1px solid var(--bdr2);
+  color:var(--txt);width:34px;height:34px;border-radius:50%;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;transition:background .2s}
+.modal-close button:hover{background:rgba(255,255,255,.14)}
+.modal-inner{padding:0 24px 28px}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.modal-gallery{display:flex;flex-direction:column;gap:10px}
+.modal-main-img{width:100%;aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;background:var(--bg3)}
+.modal-main-img img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.modal-thumbs{display:flex;gap:8px}
+.modal-thumb{width:60px;height:50px;border-radius:8px;overflow:hidden;cursor:pointer;
+  border:2px solid transparent;transition:border-color .2s;flex-shrink:0}
+.modal-thumb.active{border-color:var(--v)}
+.modal-thumb img{width:100%;height:100%;object-fit:cover}
+.modal-info{display:flex;flex-direction:column;gap:12px}
+.modal-cat{font-size:.68rem;font-weight:700;color:var(--v);text-transform:uppercase;letter-spacing:.08em}
+.modal-name{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;line-height:1.15;letter-spacing:-.5px}
+.modal-price-row{display:flex;align-items:baseline;gap:10px;margin-top:4px}
+.modal-price{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;
+  background:linear-gradient(135deg,var(--lav),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.modal-old{font-size:.9rem;color:var(--mut);text-decoration:line-through}
+.modal-desc{font-size:.875rem;color:var(--mut);line-height:1.75}
+.modal-specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.spec-item{background:var(--bg3);border:1px solid var(--bdr2);border-radius:8px;
+  padding:10px 13px}
+.spec-key{font-size:.65rem;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-bottom:3px}
+.spec-val{font-size:.83rem;font-weight:600;color:var(--txt)}
+.modal-actions{display:flex;gap:10px;margin-top:auto;padding-top:12px;flex-wrap:wrap}
+.modal-actions .btn-primary{flex:1;justify-content:center;min-width:140px}
+.modal-actions .btn-ghost{flex:1;justify-content:center;min-width:100px}
+.modal-guarantee{display:flex;align-items:center;gap:7px;font-size:.75rem;color:var(--mut);
+  padding-top:10px;border-top:1px solid var(--bdr2)}
+
+@media(max-width:600px){
+  .modal-grid{grid-template-columns:1fr}
+  .modal-main-img{aspect-ratio:16/9}
+}
+
+/* ─────────────────────────────── SERVICES ── */
+#servicios{background:var(--bg2)}
+.srv-header{display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:40px;flex-wrap:wrap;gap:16px}
+.srv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.srv-card{background:var(--bg3);border:1px solid var(--bdr2);border-radius:var(--r2);
+  overflow:hidden;position:relative;transition:border-color .25s,transform .25s}
+.srv-card:hover{border-color:rgba(124,58,237,.35);transform:translateY(-3px)}
+.srv-card-img{width:100%;height:180px;overflow:hidden;background:var(--bg);position:relative}
+.srv-card-img img{width:100%;height:100%;object-fit:cover;transition:transform .4s;filter:brightness(.7) saturate(.9)}
+.srv-card:hover .srv-card-img img{transform:scale(1.05)}
+.srv-card-img-overlay{position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 40%,rgba(26,26,46,.95))}
+.srv-icon-over{position:absolute;bottom:14px;left:18px;font-size:1.6rem}
+.srv-body{padding:18px 20px 20px}
+.srv-name{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:8px}
+.srv-desc{font-size:.83rem;color:var(--mut);line-height:1.7;margin-bottom:14px}
+.srv-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:16px}
+.stag{font-size:.67rem;font-weight:600;background:rgba(124,58,237,.08);
+  border:1px solid var(--bdr);border-radius:4px;padding:3px 8px;color:var(--mut)}
+.srv-foot{display:flex;justify-content:space-between;align-items:center;
+  padding-top:14px;border-top:1px solid var(--bdr2)}
+.srv-price-txt{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;color:var(--teal)}
+.btn-srv{background:linear-gradient(135deg,var(--v),var(--vd));color:#fff;
+  padding:8px 18px;border-radius:8px;font-size:.8rem;font-weight:600;border:none;
+  display:inline-flex;align-items:center;gap:6px;transition:opacity .2s,transform .15s;
+  box-shadow:0 3px 12px rgba(124,58,237,.3)}
+.btn-srv:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ─────────────────────────────── WHY ── */
+#por-que{background:var(--bg)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.why-visual{position:relative}
+.why-card{background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r2);
+  padding:28px;position:relative;overflow:hidden}
+.why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--v),var(--teal))}
+.metrics-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.metric{background:var(--bg3);border-radius:10px;padding:16px 14px;
+  border:1px solid var(--bdr2);text-align:center}
+.metric-val{font-family:'Syne',sans-serif;font-size:1.75rem;font-weight:800;
+  background:linear-gradient(135deg,var(--lav),var(--teal));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:3px}
+.metric-key{font-size:.68rem;color:var(--mut)}
+.bars-label{font-size:.7rem;color:var(--mut);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.bars-list{display:flex;flex-direction:column;gap:10px}
+.bar-row{display:flex;align-items:center;gap:10px}
+.bar-lbl{font-size:.77rem;color:var(--mut);width:100px;flex-shrink:0}
+.bar-track{flex:1;height:5px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--v),var(--teal));
+  width:0;transition:width 1.2s ease}
+.bar-num{font-size:.75rem;font-weight:600;width:34px;text-align:right;flex-shrink:0}
+.float-stat{position:absolute;bottom:-18px;right:-18px;
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--r);
+  padding:14px 18px;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.float-stat .fn{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--v)}
+.float-stat .fl{font-size:.68rem;color:var(--mut)}
+.why-features{display:flex;flex-direction:column;gap:16px}
+.wf{display:flex;gap:14px;align-items:flex-start;padding:18px;
+  background:var(--bg2);border-radius:var(--r);border:1px solid var(--bdr2);
+  transition:border-color .2s,transform .2s}
+.wf:hover{border-color:rgba(124,58,237,.3);transform:translateX(4px)}
+.wf-icon{width:42px;height:42px;min-width:42px;border-radius:10px;
+  background:var(--glass);border:1px solid var(--bdr);
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.wf-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;margin-bottom:3px}
+.wf-desc{font-size:.81rem;color:var(--mut);line-height:1.55}
+
+/* ─────────────────────────────── SCHEDULE ── */
+#horario{background:var(--bg2)}
+.sch-layout{display:grid;grid-template-columns:1fr 1.2fr;gap:52px;
+  align-items:start;margin-top:48px}
+.sch-card{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);overflow:hidden;position:sticky;top:80px}
+.sch-head{padding:18px 22px;border-bottom:1px solid var(--bdr2);
+  display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(135deg,rgba(124,58,237,.07),transparent)}
+.sch-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem}
+.sch-now{font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:100px}
+.sch-now.open{color:var(--teal);background:rgba(0,245,212,.08);border:1px solid rgba(0,245,212,.18)}
+.sch-now.closed{color:var(--mut);background:rgba(255,255,255,.04);border:1px solid var(--bdr2)}
+.day-row{display:flex;align-items:center;gap:12px;padding:13px 22px;
+  border-bottom:1px solid rgba(255,255,255,.03);transition:background .15s}
+.day-row:last-child{border-bottom:none}
+.day-row:hover{background:rgba(124,58,237,.04)}
+.day-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.day-dot.on{background:var(--teal);box-shadow:0 0 7px rgba(0,245,212,.5)}
+.day-dot.off{background:var(--mut)}
+.day-name{flex:1;font-size:.88rem;font-weight:500}
+.day-hrs{font-size:.8rem;color:var(--mut);margin-right:8px}
+.day-badge{font-size:.65rem;font-weight:700;padding:2px 8px;border-radius:100px}
+.day-badge.on{color:var(--teal);background:rgba(0,245,212,.08);border:1px solid rgba(0,245,212,.15)}
+.day-badge.off{color:var(--mut);background:rgba(255,255,255,.03);border:1px solid var(--bdr2)}
+.sch-note{padding:14px 22px;border-top:1px solid var(--bdr2);font-size:.78rem;color:var(--mut);line-height:1.6;background:rgba(124,58,237,.04)}
+.sch-note strong{color:var(--txt)}
+.sch-info{display:flex;flex-direction:column;gap:16px}
+.info-blk{background:var(--bg3);border:1px solid var(--bdr2);border-radius:var(--r);
+  padding:22px;transition:border-color .2s}
+.info-blk:hover{border-color:rgba(124,58,237,.3)}
+.info-blk-h{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.info-ico{font-size:1.2rem}
+.info-t{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem}
+.info-b{font-size:.83rem;color:var(--mut);line-height:1.65}
+
+/* ─────────────────────────────── TESTIMONIALS ── */
+#resenas{background:var(--bg)}
+.test-hd{text-align:center;max-width:500px;margin:0 auto 48px}
+.test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.tcard{background:var(--bg2);border:1px solid var(--bdr2);border-radius:var(--r2);
+  padding:26px;transition:transform .2s,border-color .2s}
+.tcard:hover{transform:translateY(-3px);border-color:rgba(124,58,237,.25)}
+.t-stars{display:flex;gap:3px;margin-bottom:12px}
+.t-stars span{color:#FFC400;font-size:.88rem}
+.t-text{font-size:.86rem;color:var(--mut);line-height:1.75;margin-bottom:18px;font-style:italic}
+.t-author{display:flex;align-items:center;gap:11px}
+.t-av{width:36px;height:36px;border-radius:50%;flex-shrink:0;
+  background:linear-gradient(135deg,var(--vd),var(--teal-d));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:.75rem;color:#fff}
+.t-name{font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem}
+.t-loc{font-size:.73rem;color:var(--mut)}
+.t-prod{margin-top:13px;padding-top:13px;border-top:1px solid var(--bdr2);
+  font-size:.7rem;color:var(--v);font-weight:700}
+
+/* ─────────────────────────────── CONTACT ── */
+#contacto{background:var(--bg2)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:52px;align-items:start}
+.contact-perks{display:flex;flex-direction:column;gap:13px;margin-top:28px}
+.cperk{display:flex;gap:12px;align-items:flex-start;padding:16px;
+  background:var(--bg3);border-radius:var(--r);border:1px solid var(--bdr2)}
+.cperk-ico{font-size:1.1rem}
+.cperk-t{font-family:'Syne',sans-serif;font-weight:700;font-size:.86rem;margin-bottom:2px}
+.cperk-d{font-size:.79rem;color:var(--mut);line-height:1.5}
+
+.form-card{background:var(--bg3);border:1px solid var(--bdr);border-radius:var(--r2);
+  padding:32px;position:relative;overflow:hidden}
+.form-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--vd),var(--v),var(--teal))}
+.form-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;margin-bottom:22px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fg label{font-size:.72rem;font-weight:700;color:var(--mut);letter-spacing:.04em;text-transform:uppercase}
+.fg input,.fg select,.fg textarea{background:var(--bg2);border:1px solid var(--bdr2);
+  border-radius:8px;padding:11px 14px;color:var(--txt);font-family:'DM Sans',sans-serif;
+  font-size:.88rem;outline:none;transition:border-color .2s,box-shadow .2s;width:100%}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(136,146,164,.4)}
+.fg select option{background:var(--bg3)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{
+  border-color:rgba(124,58,237,.5);box-shadow:0 0 0 3px rgba(124,58,237,.08)}
+.fg textarea{resize:vertical;min-height:90px}
+.btn-submit{background:linear-gradient(135deg,var(--v),var(--vd));color:#fff;border:none;
+  padding:14px 28px;border-radius:10px;font-size:.92rem;font-weight:600;
+  width:100%;font-family:'DM Sans',sans-serif;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  box-shadow:0 4px 20px rgba(124,58,237,.3);
+  transition:transform .15s,box-shadow .2s,opacity .2s;margin-top:4px}
+.btn-submit:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(124,58,237,.4)}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.form-note{font-size:.71rem;color:var(--mut);text-align:center;margin-top:10px}
+
+/* ─────────────────────────────── CTA STRIP ── */
+#cta-strip{padding:72px clamp(16px,4vw,56px);background:var(--bg)}
+.cta-card{max-width:1240px;margin:0 auto;
+  background:linear-gradient(135deg,#0D0D1F 0%,#12102A 50%,#0A0A1A 100%);
+  border:1px solid rgba(124,58,237,.22);border-radius:var(--r2);
+  padding:clamp(36px,5vw,64px);display:flex;justify-content:space-between;
+  align-items:center;gap:36px;flex-wrap:wrap;position:relative;overflow:hidden}
+.cta-card::before{content:'';position:absolute;top:-60%;right:-5%;
+  width:440px;height:440px;border-radius:50%;
+  background:radial-gradient(circle,rgba(124,58,237,.08) 0%,transparent 70%);pointer-events:none}
+.cta-text h2{margin-bottom:8px}
+.cta-text p{color:var(--mut);font-size:.96rem}
+.cta-btns{display:flex;gap:11px;flex-wrap:wrap;position:relative;z-index:1}
+
+/* ─────────────────────────────── FOOTER ── */
+footer{background:var(--bg);border-top:1px solid var(--bdr2);
+  padding:52px clamp(16px,4vw,56px) 28px}
+.foot-inner{max-width:1240px;margin:0 auto}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.1fr;gap:44px;margin-bottom:44px}
+.foot-logo{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;
+  display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.foot-desc{font-size:.84rem;color:var(--mut);line-height:1.7;max-width:220px}
+.foot-col h4{font-family:'Syne',sans-serif;font-size:.7rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin-bottom:14px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:9px}
+.foot-col a{color:var(--mut);font-size:.84rem;transition:color .2s}
+.foot-col a:hover{color:var(--lav)}
+.foot-contact-item{font-size:.82rem;color:var(--mut);margin-bottom:7px;display:flex;gap:7px}
+.foot-bottom{border-top:1px solid var(--bdr2);padding-top:24px;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.foot-copy{font-size:.77rem;color:var(--mut)}
+.foot-legal{display:flex;gap:20px}
+.foot-legal a{font-size:.77rem;color:var(--mut);transition:color .2s}
+.foot-legal a:hover{color:var(--txt)}
+
+/* ─────────────────────────────── TOAST ── */
+#toast{position:fixed;bottom:24px;right:24px;z-index:9999;
+  background:#0F1F0F;border:1px solid #3DCC8A;color:#3DCC8A;
+  padding:13px 18px;border-radius:11px;font-size:.85rem;font-weight:500;
+  display:flex;align-items:center;gap:9px;max-width:300px;
+  transform:translateY(70px);opacity:0;transition:transform .3s,opacity .3s;
+  box-shadow:0 8px 24px rgba(0,0,0,.3)}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.err{background:#1F0F0F;border-color:#CC4444;color:#FF8080}
+
+/* ─────────────────────────────── REVEAL ── */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+
+/* ─────────────────────────────── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}
+  .scanner-wrap{display:none}
+  .why-grid{grid-template-columns:1fr}
+  .why-visual{display:none}
+  .sch-layout{grid-template-columns:1fr}
+  .sch-card{position:static}
+  .contact-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-pill{display:none}
+  .hamburger{display:flex}
+  .srv-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .cta-card{flex-direction:column;text-align:center}
+  .cta-btns{justify-content:center}
+}
+@media(max-width:480px){
+  .foot-grid{grid-template-columns:1fr}
+  .hero-trust{flex-direction:column;align-items:flex-start;gap:12px}
+  .hero-btns{flex-direction:column}
+  .hero-btns .btn-primary,.hero-btns .btn-ghost{width:100%;justify-content:center}
+  .filter-bar{gap:6px}
+  .fb{padding:6px 12px;font-size:.75rem}
+  .metrics-row{grid-template-columns:1fr 1fr}
+}
+@keyframes spinBtn{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-ring"></div>
+  <div class="ld-txt">Tech<em>Core</em></div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="closeMob()">✕</button>
+  <a href="#productos" onclick="closeMob()">Productos</a>
+  <a href="#servicios" onclick="closeMob()">Servicios</a>
+  <a href="#por-que" onclick="closeMob()">Nosotros</a>
+  <a href="#horario" onclick="closeMob()">Horario</a>
+  <a href="#resenas" onclick="closeMob()">Reseñas</a>
+  <a href="#contacto" onclick="closeMob()" style="color:var(--v)">Cotizar</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="logo">
+    <div class="logo-dot">⚡</div>
+    Tech<em>Core</em>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#productos">Productos</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#por-que">Nosotros</a></li>
+    <li><a href="#horario">Horario</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+  </ul>
+  <div class="nav-r">
+    <span class="nav-pill">Lun – Vie</span>
+    <a href="#contacto" class="btn-nav">Cotizar</a>
+    <button class="hamburger" onclick="openMob()"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Guayaquil · Tecnología Premium</div>
+      <h1>Tu próximo<br><span class="grad">dispositivo</span><br>te espera aquí.</h1>
+      <p class="hero-sub">Computadoras, celulares, componentes y reparaciones. Todo para trabajar, estudiar y vivir conectado — con garantía real.</p>
+      <div class="hero-btns">
+        <a href="#productos" class="btn-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Ver productos
+        </a>
+        <a href="#servicios" class="btn-ghost">
+          Servicios técnicos
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-avs">
+          <span>KL</span><span>MR</span><span>DC</span><span>PV</span><span>+</span>
+        </div>
+        <div class="trust-copy"><strong>+800 clientes</strong> satisfechos en Guayaquil<br>Rating promedio ★ 4.9/5</div>
+      </div>
+    </div>
+    <div class="scanner-wrap">
+      <div class="scanner-card">
+        <div class="sc-top">
+          <div class="sc-title">Inventario en tiempo real</div>
+          <div class="sc-status">En stock</div>
+        </div>
+        <div class="scan-grid">
+          <div class="scan-line"></div>
+          <div class="scan-item active" id="si0"><div class="s-emoji">💻</div><div class="s-name">Laptops Gaming</div><div class="s-price">desde $680</div><div class="s-bar"><div class="s-bar-f" style="width:85%"></div></div></div>
+          <div class="scan-item" id="si1"><div class="s-emoji">📱</div><div class="s-name">Smartphones</div><div class="s-price">desde $220</div><div class="s-bar"><div class="s-bar-f" style="width:70%"></div></div></div>
+          <div class="scan-item" id="si2"><div class="s-emoji">🖥️</div><div class="s-name">PC Desktop</div><div class="s-price">desde $450</div><div class="s-bar"><div class="s-bar-f" style="width:60%"></div></div></div>
+          <div class="scan-item" id="si3"><div class="s-emoji">⌨️</div><div class="s-name">Periféricos</div><div class="s-price">desde $35</div><div class="s-bar"><div class="s-bar-f" style="width:92%"></div></div></div>
+        </div>
+        <div class="sc-foot">
+          <div><div class="sc-lbl">Productos disponibles</div><div class="sc-total">120+</div></div>
+          <div class="sc-badge">Garantía incluida</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="mtrack"></div>
+</div>
+
+<!-- PRODUCTS -->
+<section id="productos">
+  <div class="si">
+    <div class="prod-header rv">
+      <div>
+        <div class="eyebrow">Catálogo</div>
+        <h2>Productos <span class="grad">destacados</span></h2>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="fb on" data-f="all">Todos</button>
+        <button class="fb" data-f="laptop">Laptops</button>
+        <button class="fb" data-f="phone">Celulares</button>
+        <button class="fb" data-f="desktop">PC</button>
+        <button class="fb" data-f="accessory">Accesorios</button>
+      </div>
+    </div>
+    <div class="products-grid" id="prodGrid"></div>
+  </div>
+</section>
+
+<!-- PRODUCT MODAL -->
+<div id="modal-overlay" role="dialog" aria-modal="true">
+  <div class="modal" id="modal">
+    <div class="modal-close"><button onclick="closeModal()" aria-label="Cerrar">✕</button></div>
+    <div class="modal-inner">
+      <div class="modal-grid">
+        <div class="modal-gallery">
+          <div class="modal-main-img"><img id="modal-img-main" src="" alt=""></div>
+          <div class="modal-thumbs" id="modal-thumbs"></div>
+        </div>
+        <div class="modal-info">
+          <div class="modal-cat" id="modal-cat"></div>
+          <div class="modal-name" id="modal-name"></div>
+          <div class="modal-price-row">
+            <div class="modal-price" id="modal-price"></div>
+            <div class="modal-old" id="modal-old"></div>
+          </div>
+          <div class="modal-desc" id="modal-desc"></div>
+          <div class="modal-specs-grid" id="modal-specs"></div>
+          <div class="modal-actions">
+            <button class="btn-primary" id="modal-quote-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+              Cotizar este producto
+            </button>
+            <button class="btn-ghost" onclick="closeModal()">Ver más tarde</button>
+          </div>
+          <div class="modal-guarantee">🔒 Garantía incluida en todos los productos · Stock disponible</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="servicios">
+  <div class="si">
+    <div class="srv-header rv">
+      <div>
+        <div class="eyebrow">Servicios técnicos</div>
+        <h2>Reparamos, <span class="grad">optimizamos</span>, mejoramos.</h2>
+      </div>
+    </div>
+    <div class="srv-grid" id="srvGrid"></div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="por-que">
+  <div class="si">
+    <div class="why-grid">
+      <div class="why-visual rv">
+        <div class="why-card">
+          <div class="metrics-row">
+            <div class="metric"><div class="metric-val" data-count="800" data-sfx="+">0</div><div class="metric-key">Clientes</div></div>
+            <div class="metric"><div class="metric-val" data-count="3" data-sfx="">0</div><div class="metric-key">Años activos</div></div>
+            <div class="metric"><div class="metric-val" data-count="99" data-sfx="%">0</div><div class="metric-key">Satisfacción</div></div>
+          </div>
+          <div class="bars-label">Servicios más solicitados</div>
+          <div class="bars-list">
+            <div class="bar-row"><span class="bar-lbl">Reparaciones</span><div class="bar-track"><div class="bar-fill" data-w="88"></div></div><span class="bar-num">88%</span></div>
+            <div class="bar-row"><span class="bar-lbl">Laptops</span><div class="bar-track"><div class="bar-fill" data-w="75"></div></div><span class="bar-num">75%</span></div>
+            <div class="bar-row"><span class="bar-lbl">Celulares</span><div class="bar-track"><div class="bar-fill" data-w="70"></div></div><span class="bar-num">70%</span></div>
+            <div class="bar-row"><span class="bar-lbl">Accesorios</span><div class="bar-track"><div class="bar-fill" data-w="55"></div></div><span class="bar-num">55%</span></div>
+          </div>
+        </div>
+        <div class="float-stat"><div class="fn">4.9★</div><div class="fl">Rating promedio</div></div>
+      </div>
+      <div class="rv">
+        <div class="eyebrow">Por qué elegirnos</div>
+        <h2>Tecnología con <span class="grad">respaldo real</span></h2>
+        <p class="lead" style="margin-bottom:28px">No somos un local cualquiera. Somos técnicos apasionados que saben lo que hacen y lo demuestran en cada trabajo.</p>
+        <div class="why-features">
+          <div class="wf"><div class="wf-icon">🎯</div><div><div class="wf-title">Diagnóstico honesto</div><div class="wf-desc">Sin costos ocultos. Te decimos exactamente qué tiene tu equipo antes de cobrar nada.</div></div></div>
+          <div class="wf"><div class="wf-icon">⚡</div><div><div class="wf-title">Rapidez comprobada</div><div class="wf-desc">La mayoría de reparaciones se completan el mismo día. Sabemos que necesitas tu equipo ya.</div></div></div>
+          <div class="wf"><div class="wf-icon">🔒</div><div><div class="wf-title">Garantía en todo</div><div class="wf-desc">Todos los productos y servicios tienen garantía documentada. Si falla, lo resolvemos.</div></div></div>
+          <div class="wf"><div class="wf-icon">💬</div><div><div class="wf-title">Asesoría personalizada</div><div class="wf-desc">No te vendemos lo más caro. Te ayudamos a elegir lo mejor para tu presupuesto y uso.</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="horario">
+  <div class="si">
+    <div class="eyebrow">Horario de atención</div>
+    <h2>Te esperamos de <span class="grad">lunes a viernes</span></h2>
+    <p class="lead">Estamos disponibles toda la semana laboral para atenderte en persona, por teléfono o por WhatsApp.</p>
+    <div class="sch-layout">
+      <div class="sch-card rv">
+        <div class="sch-head">
+          <div class="sch-title">Horario semanal</div>
+          <div class="sch-now" id="sch-now">Verificando…</div>
+        </div>
+        <div>
+          <div class="day-row"><div class="day-dot on"></div><span class="day-name">Lunes</span><span class="day-hrs">9:00 AM – 7:00 PM</span><span class="day-badge on">Abierto</span></div>
+          <div class="day-row"><div class="day-dot on"></div><span class="day-name">Martes</span><span class="day-hrs">9:00 AM – 7:00 PM</span><span class="day-badge on">Abierto</span></div>
+          <div class="day-row"><div class="day-dot on"></div><span class="day-name">Miércoles</span><span class="day-hrs">9:00 AM – 7:00 PM</span><span class="day-badge on">Abierto</span></div>
+          <div class="day-row"><div class="day-dot on"></div><span class="day-name">Jueves</span><span class="day-hrs">9:00 AM – 7:00 PM</span><span class="day-badge on">Abierto</span></div>
+          <div class="day-row"><div class="day-dot on"></div><span class="day-name">Viernes</span><span class="day-hrs">9:00 AM – 6:00 PM</span><span class="day-badge on">Abierto</span></div>
+          <div class="day-row"><div class="day-dot off"></div><span class="day-name">Sábado</span><span class="day-hrs">—</span><span class="day-badge off">Cerrado</span></div>
+          <div class="day-row"><div class="day-dot off"></div><span class="day-name">Domingo</span><span class="day-hrs">—</span><span class="day-badge off">Cerrado</span></div>
+        </div>
+        <div class="sch-note"><strong>¿Urgencia?</strong> Escríbenos por WhatsApp. Hacemos excepciones para casos urgentes y clientes frecuentes.</div>
+      </div>
+      <div class="sch-info">
+        <div class="info-blk rv"><div class="info-blk-h"><div class="info-ico">📍</div><div class="info-t">Dónde encontrarnos</div></div><div class="info-b">Guayaquil, Ecuador — Contáctanos para coordinar visita o entrega de equipo.</div></div>
+        <div class="info-blk rv"><div class="info-blk-h"><div class="info-ico">💬</div><div class="info-t">WhatsApp directo</div></div><div class="info-b">Envíanos foto del equipo o descripción del problema para cotización express.</div></div>
+        <div class="info-blk rv"><div class="info-blk-h"><div class="info-ico">📦</div><div class="info-t">Envíos a domicilio</div></div><div class="info-b">Hacemos delivery de productos dentro de Guayaquil. Coordina al cotizar.</div></div>
+        <div class="info-blk rv"><div class="info-blk-h"><div class="info-ico">💳</div><div class="info-t">Métodos de pago</div></div><div class="info-b">Efectivo, transferencia bancaria y pagos móviles. Consulta financiamiento para equipos de alto valor.</div></div>
+        <div class="info-blk rv"><div class="info-blk-h"><div class="info-ico">🔄</div><div class="info-t">Tiempo de entrega</div></div><div class="info-b">Reparaciones simples: mismo día. Complejas: 24–72 h. Te avisamos el estado en tiempo real.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="resenas">
+  <div class="si">
+    <div class="test-hd rv">
+      <div class="eyebrow">Lo que dicen nuestros clientes</div>
+      <h2>Ellos ya <span class="grad">confían en nosotros</span></h2>
+    </div>
+    <div class="test-grid">
+      <div class="tcard rv">
+        <div class="t-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="t-text">"Repararon la pantalla de mi iPhone en menos de 2 horas. Pensé que perdería todo y quedó perfecto. El precio fue súper justo."</div>
+        <div class="t-author"><div class="t-av">KL</div><div><div class="t-name">Karla Lozano</div><div class="t-loc">Urdesa, Guayaquil</div></div></div>
+        <div class="t-prod">📱 Reparación pantalla iPhone 13</div>
+      </div>
+      <div class="tcard rv">
+        <div class="t-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="t-text">"Me asesoraron increíble para elegir una laptop gaming. No me vendieron la más cara sino la que realmente necesitaba. La recomendación fue perfecta."</div>
+        <div class="t-author"><div class="t-av">MR</div><div><div class="t-name">Miguel Rivera</div><div class="t-loc">Kennedy Norte, Guayaquil</div></div></div>
+        <div class="t-prod">💻 ASUS ROG Strix G15</div>
+      </div>
+      <div class="tcard rv">
+        <div class="t-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+        <div class="t-text">"Le hice mantenimiento a mi PC de trabajo y la diferencia fue brutal. Antes se trababa todo, ahora corre como nueva. Excelentes, atentos y rápidos."</div>
+        <div class="t-author"><div class="t-av">DC</div><div><div class="t-name">Diana Cevallos</div><div class="t-loc">Samborondón</div></div></div>
+        <div class="t-prod">🖥️ Mantenimiento PC Dell</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contacto">
+  <div class="si">
+    <div class="contact-grid">
+      <div class="rv">
+        <div class="eyebrow">Contáctanos</div>
+        <h2>¿Qué <span class="grad">necesitas hoy?</span></h2>
+        <p class="lead">Cuéntanos lo que buscas y te respondemos en menos de 24 horas con precios y opciones.</p>
+        <div class="contact-perks">
+          <div class="cperk"><div class="cperk-ico">⚡</div><div><div class="cperk-t">Respuesta rápida</div><div class="cperk-d">En menos de 24 h — muchas veces el mismo día.</div></div></div>
+          <div class="cperk"><div class="cperk-ico">💰</div><div><div class="cperk-t">Cotización sin compromiso</div><div class="cperk-d">Sin presión ni costo por preguntar precios.</div></div></div>
+          <div class="cperk"><div class="cperk-ico">🔒</div><div><div class="cperk-t">Privacidad garantizada</div><div class="cperk-d">Tus datos solo se usan para responderte. Sin spam.</div></div></div>
+          <div class="cperk"><div class="cperk-ico">🎁</div><div><div class="cperk-t">Diagnóstico gratis</div><div class="cperk-d">Revisa tu equipo sin costo antes de comprometerte.</div></div></div>
+        </div>
+      </div>
+      <div class="form-card rv">
+        <div class="form-title">Envíanos tu consulta</div>
+        <form id="contactForm">
+          <div class="form-row">
+            <div class="fg"><label>Nombre *</label><input type="text" name="nombre" placeholder="Tu nombre" required></div>
+            <div class="fg"><label>Teléfono *</label><input type="tel" name="telefono" placeholder="0999 000 000" required></div>
+          </div>
+          <div class="fg"><label>Email *</label><input type="email" name="email" placeholder="tu@email.com" required></div>
+          <div class="form-row">
+            <div class="fg">
+              <label>Tipo de consulta *</label>
+              <select name="tipo" required>
+                <option value="" disabled selected>Seleccionar...</option>
+                <option>Compra de laptop</option><option>Compra de celular</option>
+                <option>Compra de PC / componentes</option><option>Reparación de laptop/PC</option>
+                <option>Reparación de celular</option><option>Mantenimiento</option>
+                <option>Instalación de software</option><option>Upgrade / mejora</option>
+                <option>Soporte empresarial</option><option>Otro</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Presupuesto</label>
+              <select name="presupuesto">
+                <option value="" disabled selected>Opcional...</option>
+                <option>Menos de $100</option><option>$100 – $300</option>
+                <option>$300 – $600</option><option>$600 – $1000</option><option>Más de $1000</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg"><label>Descripción *</label><textarea name="mensaje" placeholder="Cuéntanos el modelo, el problema o qué producto buscas..." required></textarea></div>
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Enviar consulta
+          </button>
+          <p class="form-note">Al enviar aceptas que te contactemos por los medios proporcionados.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta-strip">
+  <div class="cta-card rv">
+    <div class="cta-text">
+      <h2>Tu tecnología,<br><span class="grad">sin límites.</span></h2>
+      <p>Visítanos o escríbenos hoy. El equipo que buscas — o el arreglo que necesitas — está a un mensaje de distancia.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="#contacto" class="btn-primary" style="font-size:.95rem;padding:14px 28px">Cotizar ahora</a>
+      <a href="#productos" class="btn-ghost" style="font-size:.95rem;padding:14px 28px">Ver catálogo</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-logo"><div class="logo-dot" style="width:26px;height:26px;border-radius:7px;font-size:.72rem;background:linear-gradient(135deg,var(--v),var(--teal));display:flex;align-items:center;justify-content:center">⚡</div>Tech<em style="font-style:normal;color:var(--v)">Core</em></div>
+        <div class="foot-desc">Tecnología que transforma. Venta, reparación y soporte técnico en Guayaquil, lunes a viernes.</div>
+      </div>
+      <div class="foot-col"><h4>Productos</h4><ul><li><a href="#productos">Laptops</a></li><li><a href="#productos">Celulares</a></li><li><a href="#productos">PC Desktop</a></li><li><a href="#productos">Accesorios</a></li><li><a href="#productos">Componentes</a></li></ul></div>
+      <div class="foot-col"><h4>Servicios</h4><ul><li><a href="#servicios">Reparación</a></li><li><a href="#servicios">Mantenimiento</a></li><li><a href="#servicios">Upgrades</a></li><li><a href="#servicios">Software</a></li><li><a href="#servicios">Empresas</a></li></ul></div>
+      <div class="foot-col"><h4>Horario</h4><div class="foot-contact-item">📅 Lun – Jue: 9:00 AM – 7:00 PM</div><div class="foot-contact-item">📅 Viernes: 9:00 AM – 6:00 PM</div><div class="foot-contact-item">🚫 Sáb y Dom: Cerrado</div></div>
+    </div>
+    <div class="foot-bottom">
+      <div class="foot-copy">© 2026 TechCore — Guayaquil, Ecuador</div>
+      <div class="foot-legal"><a href="#">Privacidad</a><a href="#">Términos</a><a href="#">Garantías</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"><span id="t-icon">✓</span><span id="t-msg">¡Mensaje enviado!</span></div>
+
+<script>
+/* ── DATA ── */
+const BRANDS = ['ASUS','Lenovo','HP','Samsung','Motorola','Xiaomi','Intel','AMD','NVIDIA','Kingston','WD','LG','Corsair','Logitech'];
+
+const PRODUCTS = [
+  {
+    id:1,cat:'laptop',
+    name:'ASUS ROG Strix G15',
+    shortSpecs:'AMD Ryzen 7 · RTX 3060 · 16GB · 512GB SSD',
+    price:'$980',old:'$1,100',badge:'hot',
+    desc:'La laptop gaming que no te va a decepcionar. Pantalla 144Hz, refrigeración avanzada y potencia para los juegos más exigentes del mercado.',
+    imgs:[
+      'https://images.unsplash.com/photo-1603302576837-37561b2e2302?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=700&h=525&fit=crop&q=80'
+    ],
+    specs:[['Procesador','AMD Ryzen 7 6800H'],['GPU','NVIDIA RTX 3060 6GB'],['RAM','16GB DDR5'],['Almacenamiento','512GB NVMe SSD'],['Pantalla','15.6" FHD 144Hz'],['Sistema','Windows 11 Home']]
+  },
+  {
+    id:2,cat:'laptop',
+    name:'HP Pavilion 15',
+    shortSpecs:'Intel Core i5 · 8GB RAM · 256GB SSD · FHD',
+    price:'$680',old:null,badge:'new',
+    desc:'Ideal para universitarios y trabajo de oficina. Delgada, ligera y con batería que dura todo el día. Perfecta para estudiar o trabajar en movimiento.',
+    imgs:[
+      'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1541807084-5c52b6b3adef?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1484788984921-03950022c9ef?w=700&h=525&fit=crop&q=80'
+    ],
+    specs:[['Procesador','Intel Core i5-1235U'],['RAM','8GB DDR4'],['Almacenamiento','256GB SSD'],['Pantalla','15.6" FHD IPS'],['Batería','Hasta 9 horas'],['Sistema','Windows 11']]
+  },
+  {
+    id:3,cat:'phone',
+    name:'Samsung Galaxy A55',
+    shortSpecs:'6.6" AMOLED · 128GB · Cámara 50MP · 5000mAh',
+    price:'$380',old:'$420',badge:'sale',
+    desc:'El equilibrio perfecto entre precio y prestaciones. AMOLED vibrante, cámara versátil de triple sensor y carga rápida de 25W para no quedarte sin batería.',
+    imgs:[
+      'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1567581935884-3349723552ca?w=700&h=525&fit=crop&q=80'
+    ],
+    specs:[['Pantalla','6.6" Super AMOLED'],['Cámara','50MP + 12MP + 5MP'],['Batería','5000mAh 25W'],['RAM','8GB'],['Almacenamiento','128GB + microSD'],['SO','Android 14']]
+  },
+  {
+    id:4,cat:'phone',
+    name:'Motorola Edge 40',
+    shortSpecs:'6.55" pOLED 144Hz · 256GB · 68W carga rápida',
+    price:'$320',old:null,badge:'new',
+    desc:'Pantalla pOLED increíblemente fluida a 144Hz, carga de 68W que llena la batería en 30 minutos y resistencia al agua IP68. Rendimiento sin compromisos.',
+    imgs:[
+      'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=700&h=525&fit=crop&q=80'
+    ],
+    specs:[['Pantalla','6.55" pOLED 144Hz'],['Procesador','MediaTek Dimensity 8020'],['Carga','68W TurboPower'],['RAM','8GB'],['Almacenamiento','256GB'],['IP','IP68']]
+  },
+  {
+    id:5,cat:'desktop',
+    name:'PC Gamer Personalizada',
+    shortSpecs:'Ryzen 5 5600 · RTX 3060 · 16GB · 1TB SSD',
+    price:'$780',old:'$900',badge:'hot',
+    desc:'Armada a medida en nuestro taller, testeada durante 24 horas y lista para jugar desde el primer día. Incluye garantía completa de 1 año en todos los componentes.',
+    imgs:[
+      'https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1593640495253-23196b27a87f?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=700&h=525&fit=crop&q=80'
+    ],
+    specs:[['CPU','AMD Ryzen 5 5600'],['GPU','NVIDIA RTX 3060 12GB'],['RAM','16GB DDR4 3200MHz'],['SSD','1TB NVMe Gen4'],['Cooler','Disipador líquido 240mm'],['Garantía','12 meses']]
+  },
+  {
+    id:6,cat:'desktop',
+    name:'Mini PC de Oficina',
+    shortSpecs:'Intel N100 · 8GB RAM · 256GB SSD · Win 11',
+    price:'$220',old:null,badge:null,
+    desc:'Compacto, silencioso y eficiente. Ideal para oficinas, recepción, aulas o trabajo remoto. Consume 90% menos energía que un desktop convencional.',
+    imgs:[
+      'https://images.unsplash.com/photo-1518770660439-4636190af475?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1601524909162-ae8725290836?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=700&h=525&fit=crop&q=80'
+    ],
+    specs:[['CPU','Intel N100 (4 núcleos)'],['RAM','8GB LPDDR5'],['SSD','256GB'],['Salidas','2x HDMI + USB 3.2'],['Consumo','<10W'],['Sistema','Windows 11 Pro']]
+  },
+  {
+    id:7,cat:'accessory',
+    name:'Teclado Mecánico RGB',
+    shortSpecs:'Switch Blue · Full-size · Retroiluminación RGB',
+    price:'$65',old:'$80',badge:'sale',
+    desc:'Switches Blue táctiles y audibles, retroiluminación RGB por tecla con 18 efectos y construcción con base de aluminio para máxima durabilidad.',
+    imgs:[
+      'https://images.unsplash.com/photo-1541140532154-b024d705b90a?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1595044426077-d36d9236d44a?w=700&h=525&fit=crop&q=80'
+    ],
+    specs:[['Switch','Blue (táctil + click)'],['Diseño','Full-size 104 teclas'],['Iluminación','RGB por tecla 16M colores'],['Conexión','USB-A trenzado 1.8m'],['Base','Aluminio anodizado'],['Garantía','6 meses']]
+  },
+  {
+    id:8,cat:'accessory',
+    name:'Mouse Gaming 6200 DPI',
+    shortSpecs:'6 botones · RGB · Cable trenzado · Ergonómico',
+    price:'$35',old:null,badge:null,
+    desc:'Sensor óptico de precisión de 6200 DPI ajustable, 6 botones programables, diseño ergonómico para sesiones largas y cable trenzado antienredos.',
+    imgs:[
+      'https://images.unsplash.com/photo-1527814050087-3793815479db?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1629429407759-01cd3d7cfb38?w=700&h=525&fit=crop&q=80',
+      'https://images.unsplash.com/photo-1615663245857-ac93bb7c39e7?w=700&h=525&fit=crop&q=80'
+    ],
+    specs:[['DPI','200 – 6200 (6 niveles)'],['Botones','6 programables'],['Sensor','Óptico de precisión'],['Cable','1.8m trenzado'],['Iluminación','RGB lateral'],['Garantía','6 meses']]
+  }
+];
+
+const SERVICES = [
+  {
+    icon:'🔧',name:'Reparación de laptops y PCs',
+    desc:'Diagnóstico completo, cambio de pantallas, teclados, placas madres, fuentes y más con repuestos de calidad.',
+    tags:['Hardware','Pantalla','Batería','Placa'],price:'Diagnóstico gratis',
+    img:'https://images.unsplash.com/photo-1597424216809-3ba9864aeb78?w=600&h=280&fit=crop&q=80'
+  },
+  {
+    icon:'📱',name:'Reparación de celulares',
+    desc:'Cambio de pantallas rotas, baterías, conectores de carga y cámaras. Compatible con todas las marcas.',
+    tags:['Android','iPhone','Pantalla','Carga'],price:'Desde $15',
+    img:'https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=600&h=280&fit=crop&q=80'
+  },
+  {
+    icon:'🛡️',name:'Limpieza y mantenimiento',
+    desc:'Limpieza profunda de laptops y PCs, renovación de pasta térmica, optimización para máximo rendimiento.',
+    tags:['Pasta térmica','Polvo','Performance'],price:'Desde $20',
+    img:'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=600&h=280&fit=crop&q=80'
+  },
+  {
+    icon:'💿',name:'Instalación de software',
+    desc:'Windows, Office, drivers, antivirus, recuperación de datos y formateo completo con respaldo previo.',
+    tags:['Windows','Office','Drivers','Datos'],price:'Desde $10',
+    img:'https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=600&h=280&fit=crop&q=80'
+  },
+  {
+    icon:'⚡',name:'Upgrades y mejoras',
+    desc:'Cambio de HDD a SSD, ampliación de RAM, instalación de tarjetas gráficas y configuración gaming.',
+    tags:['SSD','RAM','GPU','Gaming'],price:'Consulta sin costo',
+    img:'https://images.unsplash.com/photo-1555680202-c86f0e12f086?w=600&h=280&fit=crop&q=80'
+  },
+  {
+    icon:'🏢',name:'Soporte empresarial',
+    desc:'Mantenimiento preventivo de equipos de oficina, redes, configuración de servidores y soporte mensual.',
+    tags:['Redes','Servidor','Empresas'],price:'Plan mensual',
+    img:'https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=280&fit=crop&q=80'
+  }
+];
+
+/* ── LOADER ── */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('hide'),1300));
+
+/* ── NAV ── */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>50),{passive:true});
+
+/* ── MOBILE MENU ── */
+function openMob(){document.getElementById('mobMenu').classList.add('open')}
+function closeMob(){document.getElementById('mobMenu').classList.remove('open')}
+
+/* ── MARQUEE ── */
+(()=>{
+  const t=document.getElementById('mtrack');
+  const all=[...BRANDS,...BRANDS];
+  t.innerHTML=all.map(b=>`<div class="m-item"><span class="m-dot"></span>${b}</div>`).join('');
+})();
+
+/* ── RENDER PRODUCTS ── */
+function catLabel(c){return{laptop:'Laptop',phone:'Celular',desktop:'PC Desktop',accessory:'Accesorio'}[c]}
+function renderProducts(){
+  document.getElementById('prodGrid').innerHTML=PRODUCTS.map(p=>`
+    <div class="pcard rv" data-cat="${p.cat}" data-id="${p.id}" onclick="openModal(${p.id})">
+      <div class="pcard-img">
+        <img src="${p.imgs[0]}" alt="${p.name}" loading="lazy">
+        <div class="pcard-badges">
+          ${p.badge==='new'?'<span class="badge badge-new">NUEVO</span>':''}
+          ${p.badge==='sale'?'<span class="badge badge-sale">OFERTA</span>':''}
+          ${p.badge==='hot'?'<span class="badge badge-hot">🔥 TOP</span>':''}
+        </div>
+      </div>
+      <div class="pcard-body">
+        <div class="pcard-cat">${catLabel(p.cat)}</div>
+        <div class="pcard-name">${p.name}</div>
+        <div class="pcard-specs">${p.shortSpecs}</div>
+        <div class="pcard-foot">
+          <div class="pcard-price">
+            ${p.old?`<span class="old">${p.old}</span>`:''}
+            ${p.price}
+          </div>
+          <button class="btn-quote">Ver detalles ↗</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+}
+renderProducts();
+
+/* ── RENDER SERVICES ── */
+(()=>{
+  document.getElementById('srvGrid').innerHTML=SERVICES.map((s,i)=>`
+    <div class="srv-card rv">
+      <div class="srv-card-img">
+        <img src="${s.img}" alt="${s.name}" loading="lazy">
+        <div class="srv-card-img-overlay"></div>
+        <div class="srv-icon-over">${s.icon}</div>
+      </div>
+      <div class="srv-body">
+        <div class="srv-name">${s.name}</div>
+        <div class="srv-desc">${s.desc}</div>
+        <div class="srv-tags">${s.tags.map(t=>`<span class="stag">${t}</span>`).join('')}</div>
+        <div class="srv-foot">
+          <div class="srv-price-txt">${s.price}</div>
+          <button class="btn-srv" onclick="quoteService('${s.name}')">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+            Solicitar
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  observeReveal();
+})();
+
+function quoteService(name){
+  document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{
+    const sel=document.querySelector('[name="tipo"]');
+    const msg=document.querySelector('[name="mensaje"]');
+    if(sel) sel.value=name.includes('laptop')||name.includes('PC')?'Reparación de laptop/PC':
+      name.includes('celular')?'Reparación de celular':
+      name.includes('software')?'Instalación de software':
+      name.includes('Upgrade')?'Upgrade / mejora':
+      name.includes('empresa')?'Soporte empresarial':'Mantenimiento';
+    if(msg&&!msg.value) msg.value=`Hola, me interesa el servicio: ${name}. ¿Pueden darme más información y disponibilidad?`;
+  },700);
+}
+
+/* ── MODAL ── */
+function openModal(id){
+  const p=PRODUCTS.find(x=>x.id===id);if(!p)return;
+  document.getElementById('modal-cat').textContent=catLabel(p.cat);
+  document.getElementById('modal-name').textContent=p.name;
+  document.getElementById('modal-price').textContent=p.price;
+  const oldEl=document.getElementById('modal-old');
+  oldEl.textContent=p.old||'';oldEl.style.display=p.old?'':'none';
+  document.getElementById('modal-desc').textContent=p.desc;
+  const mainImg=document.getElementById('modal-img-main');
+  mainImg.src=p.imgs[0];mainImg.alt=p.name;
+  const thumbsCont=document.getElementById('modal-thumbs');
+  thumbsCont.innerHTML=p.imgs.map((src,i)=>`
+    <div class="modal-thumb${i===0?' active':''}" onclick="switchImg(this,'${src}',${id})">
+      <img src="${src}" alt="${p.name} imagen ${i+1}" loading="lazy">
+    </div>
+  `).join('');
+  document.getElementById('modal-specs').innerHTML=p.specs.map(([k,v])=>`
+    <div class="spec-item"><div class="spec-key">${k}</div><div class="spec-val">${v}</div></div>
+  `).join('');
+  document.getElementById('modal-quote-btn').onclick=()=>{
+    closeModal();
+    setTimeout(()=>{
+      document.getElementById('contacto').scrollIntoView({behavior:'smooth'});
+      setTimeout(()=>{
+        const msg=document.querySelector('[name="mensaje"]');
+        if(msg&&!msg.value) msg.value=`Hola, me interesa: ${p.name} (${p.price}). ¿Pueden darme más información?`;
+      },700);
+    },300);
+  };
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function switchImg(el,src,id){
+  document.getElementById('modal-img-main').src=src;
+  document.querySelectorAll('.modal-thumb').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+function closeModal(){
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modal-overlay').addEventListener('click',e=>{
+  if(e.target===document.getElementById('modal-overlay')) closeModal();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape') closeModal()});
+
+/* ── FILTER ── */
+document.getElementById('filterBar').addEventListener('click',e=>{
+  const b=e.target.closest('.fb');if(!b)return;
+  document.querySelectorAll('.fb').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  const f=b.dataset.f;
+  document.querySelectorAll('.pcard').forEach(c=>{
+    c.classList.toggle('hidden',f!=='all'&&c.dataset.cat!==f);
+  });
+});
+
+/* ── REVEAL ── */
+function observeReveal(){
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+  },{threshold:0.08});
+  document.querySelectorAll('.rv:not(.on)').forEach(el=>io.observe(el));
+}
+observeReveal();
+
+/* ── COUNT-UP ── */
+const cio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,target=+el.dataset.count,sfx=el.dataset.sfx||'';
+    let n=0;const step=target/55;
+    const t=setInterval(()=>{n+=step;if(n>=target){n=target;clearInterval(t)}
+      el.textContent=Math.floor(n)+sfx;},20);
+    cio.unobserve(el);
+  });
+},{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(el=>cio.observe(el));
+
+/* ── BAR CHARTS ── */
+const bio=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    e.target.querySelectorAll('.bar-fill').forEach(b=>b.style.width=b.dataset.w+'%');
+    bio.unobserve(e.target);
+  });
+},{threshold:.3});
+const wc=document.querySelector('.why-card');
+if(wc){document.querySelectorAll('.bar-fill').forEach(b=>b.style.width='0');bio.observe(wc);}
+
+/* ── SCANNER CYCLE ── */
+let si=0;
+setInterval(()=>{
+  document.querySelectorAll('.scan-item').forEach((el,i)=>el.classList.toggle('active',i===si%4));
+  si++;
+},1600);
+
+/* ── OPEN NOW ── */
+(()=>{
+  const d=new Date(),day=d.getDay(),t=d.getHours()*60+d.getMinutes();
+  const isOpen=day>=1&&day<=5&&t>=540&&t<(day===5?1080:1140);
+  const el=document.getElementById('sch-now');
+  el.textContent=isOpen?'Abierto ahora':'Cerrado ahora';
+  el.className='sch-now '+(isOpen?'open':'closed');
+})();
+
+/* ── TOAST ── */
+function showToast(msg,err=false){
+  const el=document.getElementById('toast');
+  document.getElementById('t-msg').textContent=msg;
+  document.getElementById('t-icon').textContent=err?'✕':'✓';
+  el.classList.toggle('err',err);el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),4500);
+}
+
+/* ── FORM ── */
+document.getElementById('contactForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const btn=document.getElementById('submitBtn');
+  btn.disabled=true;
+  btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="animation:spinBtn 1s linear infinite"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg> Enviando...';
+  const fd=new FormData(this);
+  /* ── CAMBIA ESTE EMAIL POR EL TUYO ── */
+  const EMAIL='TU_EMAIL@AQUI.COM';
+  try{
+    const r=await fetch(`https://formsubmit.co/ajax/${EMAIL}`,{method:'POST',headers:{'Accept':'application/json'},body:fd});
+    const data=await r.json();
+    if(data.success==='true'||data.success===true){
+      showToast('¡Consulta enviada! Te respondemos en menos de 24 h.');
+      this.reset();
+    }else showToast('Algo salió mal. Intenta de nuevo.',true);
+  }catch{showToast('Error de red. Verifica tu conexión.',true)}
+  btn.disabled=false;
+  btn.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg> Enviar consulta';
+});
+</script>
+</body>
+</html>
